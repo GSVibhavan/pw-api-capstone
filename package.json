@@ -9,7 +9,8 @@
     "test:smoke": "playwright test -g @smoke",
     "test:regression": "playwright test -g @regression",
     "test:ui": "playwright test --ui",
-    "report": "playwright show-report"
+    "report": "playwright show-report",
+    "test:summary": "node -e \"const r=JSON.parse(require('fs').readFileSync('reports/results.json'));const s=r.stats;const total=s.expected+s.unexpected+s.skipped;console.log('\\n=== Test Summary ===');console.log('✅ Passed  :', s.expected);console.log('❌ Failed  :', s.unexpected);console.log('⏭  Skipped :', s.skipped);console.log('🔢 Total   :', total);console.log('⏱  Duration:', (s.duration/1000).toFixed(2)+'s');console.log('====================\\n');\""
   },
   "devDependencies": {
     "@playwright/test": "^1.58.2",
